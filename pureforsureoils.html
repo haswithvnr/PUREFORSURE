@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pureforsure.com</title>
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #007bff;
+      --light: #ffffff;
+      --dark: #000000;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--primary);
+      color: var(--light);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .left-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      font-weight: 400;
+    }
+    .sub-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 0.2rem;
+      color: var(--light);
+    }
+    nav {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* SEARCH BAR */
+    .search-bar {
+      position: relative;
+    }
+    .search-bar input {
+      width: 350px;  /* bigger now */
+      padding: 0.6rem 2rem 0.6rem 0.8rem;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+    .search-bar input:focus {
+      box-shadow: 0 0 6px var(--light);
+    }
+    .search-bar i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      gap: 2rem;
+      background: #f9f9f9;
+    }
+    .hero img {
+      max-width: 400px;
+      width: 100%;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+    .hero img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      max-width: 450px;
+      font-size: 1.4rem; 
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    /* HUGE PARAGRAPH */
+    .big-para {
+      padding: 3rem 2rem;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      max-width: 900px;
+      margin: auto;
+      color: #333;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 600px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      background: #fff;
+      text-align: center;
+      font-weight: bold;
+    }
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+
+  <script>
+    function handleSearch(event) {
+      if (event.key === "Enter") {
+        redirectSearch();
+      }
+    }
+
+    function redirectSearch() {
+      const query = document.querySelector('.search-bar input').value;
+      if (query.trim() !== "") {
+        window.location.href = "https://www.example-search.com?q=" + encodeURIComponent(query);
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="left-header">
+      <h1>pureforsure</h1>
+      <div class="sub-title">WOODEN COLD PRESSED OILS</div>
+      <nav>
+        <a href="https://www.example-home.com" target="_blank">Home</a>
+        <a href="https://www.example-products.com" target="_blank">Products</a>
+        <a href="https://www.example-services.com" target="_blank">Services</a>
+        <a href="https://www.example-contact.com" target="_blank">Contact</a>
+      </nav>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search..." onkeydown="handleSearch(event)" aria-label="Search">
+      <i class="fas fa-search" onclick="redirectSearch()"></i>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <a href="https://www.example-home.com" target="_blank">
+      <img src="https://via.placeholder.com/400x300" alt="Hero Image">
+    </a>
+    <p>
+      Welcome to <strong>Pure For Sure</strong>!  
+      We believe in quality, trust, and authenticity.  
+      Our mission is to provide products and services that are pure, reliable, and sure to satisfy.
+    </p>
+  </section>
+
+  <!-- HUGE PARAGRAPH -->
+  <section class="big-para">
+    At Pure For Sure, we take pride in producing the highest quality wooden cold pressed oils. 
+    Each drop is carefully extracted using traditional methods that preserve nutrients, 
+    flavor, and aroma—making sure you get nothing but pure goodness. Our oils are free 
+    from chemicals, preservatives, and artificial additives, ensuring a product that is 
+    both natural and healthy. Whether you’re cooking, skincare, or wellness-focused, 
+    our cold pressed oils bring nature’s purity straight to your home. 
+    Trust in our process, and experience the difference of 100% authentic, 
+    hand-crafted oils designed to enrich your lifestyle. 
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    Contact: <a href="mailto:sailajadds@gmail.com">sailajadds@gmail.com</a>
+  </section>
+
+</body>
+</html>
+
